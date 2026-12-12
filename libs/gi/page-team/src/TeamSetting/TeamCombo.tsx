@@ -4,7 +4,7 @@ import type { ArtifactSetKey, CharacterKey } from '@genshin-optimizer/gi/consts'
 import { allArtifactSetKeys } from '@genshin-optimizer/gi/consts'
 import type { ICachedWeapon, TeamComboPick } from '@genshin-optimizer/gi/db'
 import { useDatabase, useDBMeta, useTeam } from '@genshin-optimizer/gi/db-ui'
-import { getCharEle } from '@genshin-optimizer/gi/stats'
+import type { RollColorKey } from '@genshin-optimizer/gi/ui'
 import {
   ArtifactSetName,
   ArtifactSetTooltip,
@@ -29,6 +29,12 @@ import {
 } from '@mui/material'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
+/**
+ * A color per team slot (red, green, yellow, blue) for the member cards and
+ * their share of the chart, so members of the same element stay apart.
+ */
+const slotColors = ['#e5534b', '#57ab5a', '#e2c541', '#539bf5'] as const
 
 const fmt = (n: number) =>
   n.toLocaleString(undefined, { maximumFractionDigits: n < 100 ? 1 : 0 })
@@ -58,6 +64,10 @@ function useMemberTargets(teamId: string, teamCharId: string | undefined) {
     : []
   return {
     characterKey: teamChar.key as CharacterKey,
+    // As the build (equipped, saved or TC) is computed
+    constellation: memberData?.target.get(input.constellation).value as
+      | number
+      | undefined,
     weapon: memberData?.weapon,
     sets,
     targets: teamChar.customMultiTargets.map(({ name }, i) => ({
@@ -219,7 +229,9 @@ export function TeamCombo({ teamId }: { teamId: string }) {
     })
     return {
       teamCharId,
+      color: slotColors[slot],
       characterKey: member.characterKey,
+      constellation: member.constellation,
       weapon: member.weapon,
       sets: member.sets,
       targets,
@@ -243,7 +255,13 @@ export function TeamCombo({ teamId }: { teamId: string }) {
           {rows.map((row, slot) => (
             <Grid item xs={1} key={row?.teamCharId ?? slot}>
               {row && (
-                <CardThemed sx={{ height: '100%' }}>
+                <CardThemed
+                  sx={{
+                    height: '100%',
+                    border: '2px solid',
+                    borderColor: row.color,
+                  }}
+                >
                   <Box display="flex" alignItems="center" gap={1} px={2} py={1}>
                     <CharIconSide characterKey={row.characterKey} />
                     <Typography variant="subtitle1" flexGrow={1}>
@@ -252,6 +270,16 @@ export function TeamCombo({ teamId }: { teamId: string }) {
                         gender={gender}
                       />
                     </Typography>
+                    {row.constellation !== undefined && (
+                      <SqBadge
+                        color={
+                          `roll${Math.max(3, row.constellation)}` as RollColorKey
+                        }
+                        sx={{ color: '#FFF' }}
+                      >
+                        <strong>C{row.constellation}</strong>
+                      </SqBadge>
+                    )}
                   </Box>
                   <MemberBuild weapon={row.weapon} sets={row.sets} />
                   <Divider />
@@ -382,7 +410,7 @@ export function TeamCombo({ teamId }: { teamId: string }) {
                         <Box
                           sx={{
                             width: `${(row.total / total) * 100}%`,
-                            bgcolor: `${getCharEle(row.characterKey)}.main`,
+                            bgcolor: row.color,
                           }}
                         />
                       </Tooltip>
