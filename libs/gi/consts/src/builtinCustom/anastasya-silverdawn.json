@@ -2,20 +2,20 @@
   "format": "genshin-optimizer-custom-characters",
   "version": 1,
   "source": "gi.nanoka.cc",
-  "exportedAt": "2026-11-05T08:11:20.150Z",
+  "exportedAt": "2026-12-12T06:26:55.262Z",
   "characters": [
     {
       "sourceId": 10000149,
       "name": "Anastasya",
-      "title": "",
+      "title": "Frostcrown Revival",
       "description": "",
       "ele": "cryo",
       "weaponType": "bow",
       "rarity": 5,
       "region": "snezhnaya",
       "birthday": {
-        "month": 1,
-        "day": 1
+        "month": 12,
+        "day": 22
       },
       "lvlCurves": [
         {
@@ -42,12 +42,12 @@
         "atk": [
           0, 23.786062, 40.686684, 63.220848, 80.121475, 97.022095, 113.922714
         ],
-        "critRate_": [0, 0, 0.048, 0.096, 0.096, 0.144, 0.192]
+        "critDMG_": [0, 0, 0.096, 0.192, 0.192, 0.288, 0.384]
       },
       "talents": {
         "auto": {
           "name": "The Dawn Beyond the Everwinter",
-          "description": "Normal Attack\nPerforms up to 5 consecutive shots with a bow.\n\nCharged Attack\nPerforms a more precise Aimed Shot with increased DMG.\nWhile aiming, Cryo will accumulate on the arrowhead. A fully charged Cryo arrow will deal Cryo DMG.\n\nPlunging Attack\nFires off a shower of arrows in mid-air before falling and striking the ground, hitting opponents along the path and dealing AoE DMG upon impact.",
+          "description": "**Normal Attack**\nPerforms up to 5 consecutive shots with a bow.\n\n**Charged Attack**\nPerforms a more precise **Aimed Shot** with increased DMG.\nWhile aiming, Cryo will accumulate on the arrowhead. A fully charged Cryo arrow will deal Cryo DMG.\n\n**Plunging Attack**\nFires off a shower of arrows in mid-air before falling and striking the ground, hitting opponents along the path and dealing AoE DMG upon impact.",
           "icon": "Skill_A_02",
           "rows": [
             {
@@ -198,11 +198,11 @@
         },
         "skill": {
           "name": "Polestar's Divine Judgment",
-          "description": "Reveals the true nature of [[Transcendence|Transcendence and Blessings]], dealing AoE Cryo DMG and unleashing her power in different ways depending on whether the skill is tapped or held.\n\n**Tap**\nGains the Blessing of **Love** and throws the **Palestar Crown**, an heirloom of the imperial court.\nThe **Palestar Crown** follows the active character and deals 2 instances of AoE Cryo DMG to nearby opponents every 2s.\n[[Radiance: Stellar Glimmer|@11500004]]: The second instance of DMG dealt by each **Palestar Crown** attack becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.\n\n**Hold**\nGains the Blessing of **Honor** and demonstrates the consummate skill at arms passed down by the imperial court.\nIn this mode, Anastasya's Normal Attacks are replaced by a sequence of up to 5 attacks with the **Blessed Spear: Dolgomernoye**, dealing AoE Cryo DMG that cannot be overridden by other Elemental Infusions. She cannot perform Charged Attacks in this mode.\n[[Radiance: Stellar Glimmer|@11500004]]: The final instance of DMG from each Normal Attack performed with the **Blessed Spear** becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.",
+          "description": "Reveals the true nature of Transcendence, dealing AoE Cryo DMG and unleashing her power in different ways and gaining different [[Blessings|Blessed]] depending on whether the skill is tapped or held.\n\n**Tap**\nGains the Blessing of **Love** and throws the **Palestar Crown**, an heirloom of the imperial court.\nThe **Palestar Crown** follows the active character and deals 2 instances of AoE Cryo DMG to nearby opponents every 2s.\n[[Radiance: Stellar Glimmer|@11500004]]: The second instance of DMG dealt by each **Palestar Crown** attack becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.\n\n**Hold**\nGains the Blessing of **Honor** and demonstrates the consummate skill at arms passed down by the imperial court.\nIn this mode, Anastasya's Normal Attacks are replaced by a sequence of up to 5 attacks with the **Blessed Spear: Dolgomernoye**, dealing AoE Cryo DMG that cannot be overridden by other Elemental Infusions. She cannot perform Charged Attacks in this mode, and gains increased interruption resistance along with the ability to move over water.\n[[Radiance: Stellar Glimmer|@11500004]]: The final instance of DMG from each Normal Attack performed with the **Blessed Spear** becomes AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.",
           "icon": "Skill_S_Anastasya_01",
           "rows": [
             {
-              "label": "Instantaneous Tap DMG",
+              "label": "Tap Skill DMG",
               "template": "{param1:F1P}",
               "params": [
                 {
@@ -212,7 +212,7 @@
               ]
             },
             {
-              "label": "Instantaneous Hold DMG",
+              "label": "Hold Skill DMG",
               "template": "{param2:F1P}",
               "params": [
                 {
@@ -443,54 +443,54 @@
               0.752947, 0.797238, 0.841529
             ],
             [
-              0.392089, 0.421496, 0.450902, 0.490111, 0.519518, 0.548925,
-              0.588134, 0.627343, 0.666551, 0.70576, 0.744969, 0.784178,
-              0.833189, 0.8822, 0.931212
+              0.433362, 0.465864, 0.498366, 0.541702, 0.574204, 0.606706,
+              0.650042, 0.693379, 0.736715, 0.780051, 0.823387, 0.866723,
+              0.920893, 0.975064, 1.029234
             ],
             [
-              0.588134, 0.632244, 0.676354, 0.735167, 0.779277, 0.823387,
-              0.8822, 0.941014, 0.999827, 1.05864, 1.117454, 1.176267, 1.249784,
-              1.323301, 1.396817
+              0.650042, 0.698796, 0.747549, 0.812553, 0.861306, 0.910059,
+              0.975064, 1.040068, 1.105072, 1.170076, 1.235081, 1.300085,
+              1.38134, 1.462595, 1.543851
             ],
             [
-              0.410846, 0.441659, 0.472473, 0.513557, 0.544371, 0.575184,
-              0.616269, 0.657353, 0.698438, 0.739523, 0.780607, 0.821692,
-              0.873047, 0.924403, 0.975759
+              0.454093, 0.48815, 0.522207, 0.567616, 0.601673, 0.63573,
+              0.681139, 0.726548, 0.771958, 0.817367, 0.862776, 0.908186,
+              0.964947, 1.021709, 1.07847
             ],
             [
-              0.616269, 0.662489, 0.708709, 0.770336, 0.816556, 0.862776,
-              0.924403, 0.98603, 1.047657, 1.109284, 1.170911, 1.232538,
-              1.309571, 1.386605, 1.463638
+              0.681139, 0.732225, 0.78331, 0.851424, 0.902509, 0.953595,
+              1.021709, 1.089823, 1.157937, 1.226051, 1.294164, 1.362278,
+              1.447421, 1.532563, 1.617706
             ],
             [
-              0.498722, 0.536126, 0.57353, 0.623403, 0.660807, 0.698211,
-              0.748083, 0.797955, 0.847828, 0.8977, 0.947572, 0.997444,
-              1.059785, 1.122125, 1.184465
+              0.551219, 0.592561, 0.633902, 0.689024, 0.730365, 0.771707,
+              0.826829, 0.881951, 0.937073, 0.992195, 1.047316, 1.102438,
+              1.171341, 1.240243, 1.309146
             ],
             [
-              0.748083, 0.804189, 0.860296, 0.935104, 0.99121, 1.047316,
-              1.122125, 1.196933, 1.271741, 1.34655, 1.421358, 1.496166,
-              1.589677, 1.683187, 1.776698
+              0.826829, 0.888841, 0.950853, 1.033536, 1.095548, 1.15756,
+              1.240243, 1.322926, 1.405609, 1.488292, 1.570975, 1.653658,
+              1.757011, 1.860365, 1.963718
             ],
             [
-              0.544109, 0.584918, 0.625726, 0.680137, 0.720945, 0.761753,
-              0.816164, 0.870575, 0.924986, 0.979397, 1.033808, 1.088219,
-              1.156232, 1.224246, 1.29226
+              0.630021, 0.677273, 0.724525, 0.787527, 0.834778, 0.88203,
+              0.945032, 1.008034, 1.071036, 1.134038, 1.197041, 1.260043,
+              1.338795, 1.417548, 1.496301
             ],
             [
-              0.816164, 0.877376, 0.938589, 1.020205, 1.081417, 1.14263,
-              1.224246, 1.305862, 1.387479, 1.469095, 1.550712, 1.632328,
-              1.734349, 1.836369, 1.938389
+              0.945032, 1.015909, 1.086787, 1.18129, 1.252167, 1.323045,
+              1.417548, 1.512051, 1.606554, 1.701058, 1.795561, 1.890064,
+              2.008193, 2.126322, 2.244451
             ],
             [
-              0.663885, 0.713677, 0.763468, 0.829857, 0.879648, 0.929439,
-              0.995828, 1.062217, 1.128605, 1.194994, 1.261382, 1.327771,
-              1.410756, 1.493742, 1.576728
+              0.768709, 0.826363, 0.884016, 0.960887, 1.01854, 1.076193,
+              1.153064, 1.229935, 1.306806, 1.383677, 1.460548, 1.537419,
+              1.633507, 1.729596, 1.825685
             ],
             [
-              0.995828, 1.070515, 1.145202, 1.244785, 1.319472, 1.394159,
-              1.493742, 1.593325, 1.692908, 1.79249, 1.892073, 1.991656,
-              2.116134, 2.240613, 2.365092
+              1.153064, 1.239544, 1.326024, 1.44133, 1.52781, 1.61429, 1.729596,
+              1.844902, 1.960209, 2.075515, 2.190822, 2.306128, 2.450261,
+              2.594394, 2.738527
             ],
             [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
             [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15],
@@ -499,11 +499,11 @@
         },
         "burst": {
           "name": "To the New World",
-          "description": "Anastasya's current [[Blessing|Transcendence and Blessings]] determines which Elemental Burst she can use and how she wields the power of [[Sealing]].\n\n**To the New World**\nCan be used while Anastasya holds the Blessing of **Love**. Deals AoE Cryo DMG and [[freezes|Freeze]] the Palestar Crown's duration.\nDuring this time, all nearby party members deal increased Stellar Glimmer reaction DMG, and the Palestar Crown deals 1 additional instance of AoE Cryo DMG that is considered Stellar-Conduct reaction DMG with each attack. Anastasya also [[Seals|Sealing]] herself when she switches off-field during this time. When her **Sealed** state ends, she can use the special unsealing Elemental Skill [[Palestar Edict: Triumph]].\n\n**The Evernight Yields to Dawn**\nCan be used while Anastasya holds the Blessing of **Honor**. Unleashes the power of the **Blessed Spear**, dealing AoE Cryo DMG considered Stellar-Conduct reaction DMG, and [[freezes|Freeze]] the Blessing's duration.\nAnastasya also [[Seals|Sealing]] up to 3 other party members. When the **Sealed** state ends, Anastasya can use the special unsealing Elemental Skill [[Palestar Edict: Doom]].\n\n[[Radiance: Stellar Glimmer|@11500004]]: All Stellar-Conduct reaction DMG described above is instead dealt as AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.",
+          "description": "Anastasya's current [[Blessing|Blessed]] determines which Elemental Burst she can use and how she wields the power of [[Sealing]].\n\n**To the New World**\nCan be used while Anastasya holds the Blessing of **Love**. Deals AoE Cryo DMG and pauses the Palestar Crown's duration timer.\nDuring this time, all nearby party members deal increased Stellar Glimmer reaction DMG, and the Palestar Crown deals 1 additional instance of AoE Cryo DMG that is considered Stellar-Conduct reaction DMG with each attack. Anastasya also **Seals** herself when she switches off-field during this time. When her [[Sealed|Sealing]] state ends, she can use the special unsealing Elemental Skill [[Palestar Edict: Triumph]].\n\n**The Evernight Yields to Dawn**\nCan be used while Anastasya holds the Blessing of **Honor**. Unleashes the power of the **Blessed Spear**, dealing AoE Cryo DMG considered Stellar-Conduct reaction DMG, and pauses the Blessing's duration timer.\nAnastasya also **Seals** up to 3 other party members. When the [[Sealed|Sealing]] state ends, Anastasya can use the special unsealing Elemental Skill [[Palestar Edict: Doom]].\n\n[[Radiance: Stellar Glimmer|@11500004]]: All Stellar-Conduct reaction DMG described above is instead dealt as AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction.",
           "icon": "Skill_E_Anastasya_01",
           "rows": [
             {
-              "label": "To the New World Instantaneous DMG",
+              "label": "To the New World Skill DMG",
               "template": "{param1:F1P}",
               "params": [
                 {
@@ -523,7 +523,7 @@
               ]
             },
             {
-              "label": "Palestar Crown Stellar-Conduct/Stellar Swirl DMG",
+              "label": "Palestar Crown Additional Stellar-Conduct/Stellar Swirl DMG",
               "template": "{param3:F1P}/{param4:F1P}",
               "params": [
                 {
@@ -657,7 +657,7 @@
               ]
             },
             {
-              "label": "To the New World Instantaneous Stellar-Conduct/Stellar Swirl DMG",
+              "label": "To the New World Skill Stellar-Conduct/Stellar Swirl DMG",
               "template": "{param1:F1P}/{param1:F1P}",
               "params": [
                 {
@@ -733,15 +733,6 @@
               1.7034, 1.8036, 1.9038, 2.004, 2.12925, 2.2545, 2.37975
             ],
             [
-              0.890667, 0.957467, 1.024267, 1.113333, 1.180133, 1.246933, 1.336,
-              1.425067, 1.514133, 1.6032, 1.692267, 1.781333, 1.892667, 2.004,
-              2.115333
-            ],
-            [
-              1.336, 1.4362, 1.5364, 1.67, 1.7702, 1.8704, 2.004, 2.1376,
-              2.2712, 2.4048, 2.5384, 2.672, 2.839, 3.006, 3.173
-            ],
-            [
               1.113333, 1.196833, 1.280333, 1.391667, 1.475167, 1.558667, 1.67,
               1.781333, 1.892667, 2.004, 2.115333, 2.226667, 2.365833, 2.505,
               2.644167
@@ -750,9 +741,18 @@
               1.67, 1.79525, 1.9205, 2.0875, 2.21275, 2.338, 2.505, 2.672,
               2.839, 3.006, 3.173, 3.34, 3.54875, 3.7575, 3.96625
             ],
+            [
+              1.558667, 1.675567, 1.792467, 1.948333, 2.065233, 2.182133, 2.338,
+              2.493867, 2.649733, 2.8056, 2.961467, 3.117333, 3.312167, 3.507,
+              3.701833
+            ],
+            [
+              2.338, 2.51335, 2.6887, 2.9225, 3.09785, 3.2732, 3.507, 3.7408,
+              3.9746, 4.2084, 4.4422, 4.676, 4.96825, 5.2605, 5.55275
+            ],
             [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20],
             [14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14],
-            [15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15],
+            [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18],
             [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]
           ]
         }
@@ -766,10 +766,10 @@
       },
       "passive2": {
         "name": "Lament for the Lost",
-        "description": "While Anastasya is in the party, Stellar Glimmer reactions triggered by any party member gain the following effects:\n·**Stellar-Conduct**: The Polestar Field will be further enhanced each time it grants a buff, and creating a Starlight Prism will cause the Field to generate a buff instantly;\n·**Stellar Swirl**: Stellar Swirl's base reaction multiplier is increased by 15%. Newly created Stellar Vortices and Drifting Vortices are also immediately raised to Level 2. This level increase can trigger once every 1s.",
+        "description": "While Anastasya is in the party, Stellar Glimmer reactions triggered by any party member gain the following effects:\n·**Stellar-Conduct**: The Polestar Field will be further enhanced each time it grants a buff, and creating a Starlight Prism will cause the Field to generate a buff instantly;\n·**Stellar Swirl**: Newly created Stellar Vortices and Drifting Vortices are also immediately raised to Level 2. This level increase can trigger once every 1s. Stellar Swirl's base reaction multiplier is increased by 10%.",
         "icon": "UI_Talent_S_Anastasya_06",
         "unlockAscension": 4,
-        "params": [1, 0.15]
+        "params": [1, 0.1]
       },
       "passive3": {
         "name": "Stellar Jubilee: Immaculate Return",
@@ -781,7 +781,7 @@
       "otherPassives": [
         {
           "name": "The Falling Snow's Favor",
-          "description": "Party members gradually restore HP while out of combat in Snezhnaya (excluding Nod-Krai).\nAdditionally, while Anastasya is in the party, the Eye of Graeae does not lose energy, and its energy is immediately replenished to 30% if it is below 30%.\nThese effects do not apply in Domains, Trounce Domains, or the Spiral Abyss.",
+          "description": "Party members gradually restore HP while out of combat in Snezhnaya (excluding Nod-Krai). This does not take effect in Domains, Trounce Domains, or the Spiral Abyss.\nAdditionally, while Anastasya is in the party, the Eye of Graeae does not lose energy, and its energy is immediately replenished to 30% if it is below 30%.",
           "icon": "UI_Talent_S_Anastasya_08",
           "unlockAscension": 0,
           "params": [0.05]
@@ -790,15 +790,15 @@
       "constellations": [
         {
           "name": "To Years Past, To Hearts Still Alight",
-          "description": "The Ascension Passive **The Radiant Reign of Night** is enhanced: **Accolades** also increase the ATK of Cryo characters by 15% and the Elemental Mastery of characters of other Elemental Types by 60.\nAdditionally, when a character is [[Sealed|Sealing]], the equal division of **Accolades** will not cause the sharing character's **Accolades** to be dispelled. When Anastasya is [[Sealed|Sealing]], the **Accolades** she grants to other characters will provide 300% of their original bonuses.",
+          "description": "The Ascension Passive **The Radiant Reign of Night** is enhanced: **Accolades** also increase the ATK of Cryo characters by 15% and the Elemental Mastery of characters of other Elemental Types by 60.\nAdditionally, when a character is [[Sealed|Sealing]], the equal division of **Accolades** will not cause the sharing character's **Accolades** to be dispelled. When Anastasya is [[Sealed|Sealing]], the **Accolades** split equally between each of the other characters will provide 300% of their original bonuses.",
           "icon": "UI_Talent_S_Anastasya_01",
           "params": [0.15, 60, 3]
         },
         {
           "name": "To Winter, All Who Taste Its Bite",
-          "description": "After Anastasya uses her Elemental Skill, **Polestar's Divine Judgment**, the following effects apply based on her current Blessing:\n· **Love**: The CRIT DMG of Stellar Glimmer Reaction DMG dealt by all party members is increased by 60% for 30s;\n· **Honor**: Anastasya's Normal Attacks, Elemental Burst **The Evernight Yields to Dawn**, and special Unsealing Elemental Skill [[Palestar Edict: Doom]] deal 125% of their original DMG for 15s.\n\nAdditionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is [[Elevated|@11190007]] by 5%.",
+          "description": "After Anastasya uses her Elemental Skill, **Polestar's Divine Judgment**, the following effects apply based on her current Blessing:\n· **Love**: The CRIT DMG of Stellar Glimmer Reaction DMG dealt by all nearby party members is increased by 50% for 30s;\n· **Honor**: Anastasya's Normal Attacks, Elemental Burst **The Evernight Yields to Dawn**, and special Unsealing Elemental Skill [[Palestar Edict: Doom]] deal 125% of their original DMG for 15s.\n\nAdditionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is [[Elevated|@11190007]] by 5%.",
           "icon": "UI_Talent_S_Anastasya_02",
-          "params": [0.6, 30, 1.25, 15, 0.05]
+          "params": [0.5, 30, 1.3, 15, 0.05]
         },
         {
           "name": "To White Nights, Set Our Grief Afire",
@@ -820,29 +820,11 @@
         },
         {
           "name": "Look Up, a Dawn Unstained Shall Rise",
-          "description": "After Anastasya uses her Elemental Skill, **Polestar's Divine Judgment**, the following effects apply based on her current Blessing:\n· **Love**: The next time another character is switched onto the field, an effect equivalent to [[Palestar Edict: Triumph]] is triggered, dealing 250% of its original DMG. Additionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is [[Elevated|@11190007]] by 10%;\n· **Honor**: The next time the Elemental Skill is tapped, an effect equivalent to the third attack of [[Palestar Edict: Doom]] is triggered, dealing 200% of its original DMG. If the other party members are not [[Sealed|Sealing]], Anastasya is considered to possess the **Accolades** of all party members for this attack. Additionally, Stellar Glimmer Reaction DMG dealt by Anastasya is [[Elevated|@11190007]] by 20%.\n\nThe above effects last for 30s and can be triggered once every 15s. They are removed when other party members' [[Sealed|Sealing]] status ends.",
+          "description": "After Anastasya uses her Elemental Skill, **Polestar's Divine Judgment**, the following effects apply based on her current Blessing:\n· **Love**: The next time another character is switched onto the field, an effect equivalent to [[Palestar Edict: Triumph]] is triggered, dealing 200% of its original DMG. Additionally, Stellar Glimmer Reaction DMG dealt by all nearby party members is [[Elevated|@11190007]] by 10%;\n· **Honor**: The next time the Elemental Skill is tapped, an effect equivalent to the third attack of [[Palestar Edict: Doom]] is triggered, dealing 250% of its original DMG. If the other party members are not [[Sealed|Sealing]], Anastasya is considered to possess the **Accolades** of all party members for this attack. The above effects are removed when other party members' [[Sealed|Sealing]] status ends. Additionally, Stellar Glimmer Reaction DMG dealt by Anastasya is [[Elevated|@11190007]] by 20%.\n\nThe above effects last for 30s and can be triggered once every 15s.",
           "icon": "UI_Talent_S_Anastasya_04",
-          "params": [30, 15, 2.5, 0.1, 2, 0.2]
+          "params": [30, 15, 2, 0.1, 2.5, 0.2]
         }
       ],
-      "imageNames": {
-        "icon": "UI_AvatarIcon_Anastasya",
-        "iconSide": "UI_AvatarIcon_Side_Anastasya",
-        "banner": "UI_NameCardPic_Anastasya_P",
-        "card": "UI_Gacha_AvatarImg_Anastasya",
-        "skill": "Skill_S_Anastasya_01",
-        "burst": "Skill_E_Anastasya_01",
-        "passive1": "UI_Talent_S_Anastasya_05",
-        "passive2": "UI_Talent_S_Anastasya_06",
-        "passive3": "UI_Talent_S_Anastasya_07",
-        "passive": "UI_Talent_S_Anastasya_08",
-        "constellation1": "UI_Talent_S_Anastasya_01",
-        "constellation2": "UI_Talent_S_Anastasya_02",
-        "constellation3": "UI_Talent_U_Anastasya_01",
-        "constellation4": "UI_Talent_S_Anastasya_03",
-        "constellation5": "UI_Talent_U_Anastasya_02",
-        "constellation6": "UI_Talent_S_Anastasya_04"
-      },
       "buffs": [
         {
           "source": "passive1",
@@ -901,7 +883,7 @@
         {
           "source": "constellation1",
           "stat": "critDMG_",
-          "value": 0.32,
+          "value": 0.08,
           "target": "others",
           "condition": "Accolades",
           "conditionState": "Anastasya Sealed (Q + E tap)"
@@ -963,7 +945,7 @@
         {
           "source": "constellation1",
           "stat": "atk_",
-          "value": 0.6,
+          "value": 0.3,
           "target": "others",
           "condition": "Accolades",
           "conditionState": "Anastasya Sealed (Q + E tap)",
@@ -972,7 +954,7 @@
         {
           "source": "constellation1",
           "stat": "eleMas",
-          "value": 240,
+          "value": 120,
           "target": "others",
           "condition": "Accolades",
           "conditionState": "Anastasya Sealed (Q + E tap)",
@@ -990,7 +972,7 @@
         {
           "source": "constellation2",
           "stat": "stellarconduct_critDMG_",
-          "value": 0.6,
+          "value": 0.5,
           "target": "team",
           "condition": "Blessing (after Elemental Skill)",
           "conditionState": "Love (E tap)"
@@ -998,7 +980,7 @@
         {
           "source": "constellation2",
           "stat": "stellarswirl_critDMG_",
-          "value": 0.6,
+          "value": 0.5,
           "target": "team",
           "condition": "Blessing (after Elemental Skill)",
           "conditionState": "Love (E tap)"
@@ -1042,7 +1024,7 @@
         {
           "source": "constellation4",
           "stat": "critDMG_",
-          "value": 0.144,
+          "value": 0.072,
           "target": "others",
           "condition": "Accolades",
           "conditionState": "Anastasya Sealed (Q + E tap)"
@@ -1104,7 +1086,7 @@
         {
           "source": "constellation4",
           "stat": "atk_",
-          "value": 0.18,
+          "value": 0.09,
           "target": "others",
           "condition": "Accolades",
           "conditionState": "Anastasya Sealed (Q + E tap)",
@@ -1113,7 +1095,7 @@
         {
           "source": "constellation4",
           "stat": "eleMas",
-          "value": 72,
+          "value": 36,
           "target": "others",
           "condition": "Accolades",
           "conditionState": "Anastasya Sealed (Q + E tap)",
@@ -1209,8 +1191,8 @@
           "kind": "extraHit",
           "talent": "burst",
           "match": "^Triumph",
-          "value": 2.5,
-          "name": "C6 Triumph (250%)",
+          "value": 2,
+          "name": "C6 Triumph (200%)",
           "condition": "Blessing (after Elemental Skill)",
           "conditionState": "Love (E tap)"
         },
@@ -1219,8 +1201,8 @@
           "kind": "extraHit",
           "talent": "burst",
           "match": "^Doom 3-Hit",
-          "value": 2,
-          "name": "C6 Doom 3rd hit (200%)",
+          "value": 2.5,
+          "name": "C6 Doom 3rd hit (250%)",
           "condition": "Blessing (after Elemental Skill)",
           "conditionState": "Honor (E hold)",
           "bonuses": [
@@ -1237,26 +1219,40 @@
       ],
       "glossary": [
         {
-          "name": "Transcendence and Blessings",
-          "description": "When Anastasya uses her Elemental Skill **Polestar's Divine Judgment**, she unleashes her power in different ways and gains a different Blessing depending on whether the skill is tapped or held.\n·**Tap**: Gains the Blessing of **Love**;\n·**Hold**: Gains the Blessing of **Honor**.\nEach Blessing allows Anastasya to use a different Elemental Burst and wield the power of **Sealing** differently.\nAnastasya always holds the Blessing of **Love** when she does not hold the Blessing of **Honor**."
+          "name": "Blessed",
+          "description": "When Anastasya uses her Elemental Skill **Polestar's Divine Judgment**, she unleashes her power in different ways and gains a different Blessing depending on whether the skill is tapped or held.\n·**Tap**: Gains the Blessing of **Love**;\n·**Hold**: Gains the Blessing of **Honor**.\n\nEach Blessing allows Anastasya to use a different Elemental Burst and wield the power of **Sealing** differently.\nAnastasya always holds the Blessing of **Love** when she does not hold the Blessing of **Honor**."
         },
         {
           "name": "Sealing",
-          "description": "A special state applied to characters when Anastasya uses her Elemental Burst. Characters in the Sealed state cannot be switched in.\nThe initial Sealing duration matches the duration of the corresponding Elemental Burst. Its remaining duration can be reduced through specific means.\nAnastasya's **Blessing** determines which Elemental Burst she uses and how she wields the power of Sealing:\n·**Love**: Anastasya Seals herself when she switches off-field. Stellar Glimmer reaction DMG dealt by any nearby party member can reduce the remaining duration of her Sealed state. For a limited time after her Sealed state ends, switching Anastasya in triggers the special unsealing Elemental Skill **Palestar Edict: Triumph**;\n·**Honor**: Anastasya Seals up to 3 other party members. Anastasya can reduce the remaining duration of Sealing by using Normal Attacks. For a limited time after a character's Sealed state ends, selecting that character for the first time triggers the special unsealing Elemental Skill **Palestar Edict: Doom** instead of switching them in."
+          "description": "A special state applied to characters when Anastasya uses her Elemental Burst. Characters in the Sealed state cannot be actively switched in.\nThe initial Sealing duration matches the duration of the corresponding Elemental Burst. Its remaining duration can be reduced through specific means.\n\nAnastasya's **Blessing** determines which Elemental Burst she uses and how she wields the power of Sealing:\n·**Love**: Anastasya Seals herself when she switches off-field. Stellar Glimmer reaction DMG dealt by any nearby party member can reduce the remaining duration of her Sealed state. For a limited time after her Sealed state ends, actively switching Anastasya in triggers the special unsealing Elemental Skill **Palestar Edict: Triumph**;\n·**Honor**: Anastasya Seals up to 3 other party members. Anastasya can reduce the remaining duration of Sealing by using Normal Attacks. For a limited time after a character's Sealed state ends, selecting that character for the first time triggers the special unsealing Elemental Skill **Palestar Edict: Doom** instead of switching them in."
         },
         {
           "name": "Palestar Edict: Triumph",
           "description": "A special Elemental Skill triggered by switching Anastasya in after her own Sealed state ends. Deals AoE Cryo DMG to nearby opponents. This DMG is considered Stellar-Conduct reaction DMG.\n**Radiance: Stellar Glimmer**: The aforementioned DMG is instead dealt as AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction."
         },
         {
-          "name": "Freeze",
-          "description": "A special mechanic. Pauses an effect's duration, preventing it from counting down until the effect that triggered the freeze ends."
-        },
-        {
           "name": "Palestar Edict: Doom",
-          "description": "For a limited time after another party member's Sealed state ends, selecting that character for the first time triggers this special Elemental Skill instead of switching them in.\n**Palestar Edict: Doom** has 3 stages, performed in sequence by selecting the corresponding characters for the first time or pressing the Elemental Skill.\n·Stage 1: Performs a series of slashes with the **Blessed Spear: Dolgomernoye**, dealing multiple instances of AoE Cryo DMG that cannot be overridden by other Elemental Infusions and are considered Elemental Skill DMG, followed by a final instance of AoE Cryo DMG that is considered Stellar-Conduct reaction DMG;\n·Stage 2: Leaps forward and performs a slash, dealing AoE Cryo DMG that is considered Stellar-Conduct reaction DMG;\n·Stage 3: Fires the **Blessed Spear** as an arrow, dealing greater AoE Cryo DMG considered Stellar-Conduct reaction DMG and ending the Blessed target's [[freeze|Freeze]] effect.\n**Radiance: Stellar Glimmer**: The Stellar-Conduct reaction DMG described above is instead dealt as AoE Cryo DMG considered DMG from the corresponding Stellar Glimmer reaction."
+          "description": "For a limited time after another party member's Sealed state ends, selecting that character for the first time triggers this special Elemental Skill instead of switching them in.\n**Palestar Edict: Doom** has 3 stages, performed in sequence by selecting the corresponding characters for the first time or pressing the Elemental Skill.\n·Stage 1: Performs a series of slashes with the **Blessed Spear: Dolgomernoye**, dealing multiple instances of AoE Cryo DMG that cannot be overridden by other Elemental Infusions and are considered Elemental Skill DMG, followed by a final instance of AoE Cryo DMG that is considered Stellar-Conduct reaction DMG;\n·Stage 2: Leaps forward and performs a slash, dealing AoE Cryo DMG that is considered Stellar-Conduct reaction DMG;\n·Stage 3: Fires the **Blessed Spear** as an arrow, dealing greater AoE Cryo DMG considered Stellar-Conduct reaction DMG and ending the temporary freeze on Blessed's duration.\n\n**Radiance: Stellar Glimmer**: The Stellar-Conduct reaction DMG described above is instead dealt as AoE Cryo DMG considered DMG from the corresponding Stellar Glimmer reaction."
         }
-      ]
+      ],
+      "imageNames": {
+        "icon": "UI_AvatarIcon_Anastasya",
+        "iconSide": "UI_AvatarIcon_Side_Anastasya",
+        "banner": "UI_NameCardPic_Anastasya_P",
+        "card": "UI_Gacha_AvatarImg_Anastasya",
+        "skill": "Skill_S_Anastasya_01",
+        "burst": "Skill_E_Anastasya_01",
+        "passive1": "UI_Talent_S_Anastasya_05",
+        "passive2": "UI_Talent_S_Anastasya_06",
+        "passive3": "UI_Talent_S_Anastasya_07",
+        "passive": "UI_Talent_S_Anastasya_08",
+        "constellation1": "UI_Talent_S_Anastasya_01",
+        "constellation2": "UI_Talent_S_Anastasya_02",
+        "constellation3": "UI_Talent_U_Anastasya_01",
+        "constellation4": "UI_Talent_S_Anastasya_03",
+        "constellation5": "UI_Talent_U_Anastasya_02",
+        "constellation6": "UI_Talent_S_Anastasya_04"
+      }
     }
   ],
   "weapons": [
@@ -1277,11 +1273,11 @@
       "ascensionBonus": [0, 31.1, 62.2, 93.4, 124.5, 155.6, 186.7],
       "passiveName": "White Star Overture",
       "passiveDescriptions": [
-        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 40% and Stellar Glimmer reaction CRIT DMG by 40%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 10 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 15s.",
-        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 52% and Stellar Glimmer reaction CRIT DMG by 52%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 10.5 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 15s.",
-        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 64% and Stellar Glimmer reaction CRIT DMG by 64%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 11 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 15s.",
-        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 76% and Stellar Glimmer reaction CRIT DMG by 76%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 11.5 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 15s.",
-        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 88% and Stellar Glimmer reaction CRIT DMG by 88%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 12 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 15s."
+        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 40% and Stellar Glimmer reaction CRIT DMG by 40%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 10 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 52% and Stellar Glimmer reaction CRIT DMG by 52%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 10.5 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 64% and Stellar Glimmer reaction CRIT DMG by 64%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 11 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 76% and Stellar Glimmer reaction CRIT DMG by 76%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 11.5 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field.",
+        "The equipping character gains White Crown's Bequest for 6s after using an Elemental Skill or Elemental Burst, increasing their ATK by 88% and Stellar Glimmer reaction CRIT DMG by 88%. Its duration is extended by 3s when the equipping character triggers a Stellar Glimmer reaction or deals Stellar Glimmer reaction DMG while White Crown's Bequest is active. This extension can occur once every 0.1s, up to 8 times per instance of White Crown's Bequest. Additionally, the equipping character regenerates 12 Elemental Energy when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG, up to once every 18s. These effects can be triggered even when the equipping character is off-field."
       ],
       "passiveParams": [
         [0.4, 0.4, 6, 3, 8, 10, 0.1, 15],

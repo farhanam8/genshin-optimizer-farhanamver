@@ -1,15 +1,15 @@
 {
   "name": "Danica",
   "notes": [
-    "Written by hand from the talent descriptions and how the kit plays.",
-    "Maid state: Defense Maid = Elemental Burst used off-field with full Excitement; Battle Maid = on-field with full Excitement.",
-    "Defense Maid: party ATK + ATK Bonus Ratio x Danica's ATK (before this buff), up to Max ATK Bonus (500 at Burst Lv10). C1 multiplies both by 1.8 (900 at Lv10).",
-    "Battle Maid: On-Field E2 Stellar-Conduct DMG + On-Field E2 DMG Increase (70.27% at Lv10), x2.2 at C1 (154.6%).",
-    "A4: Defense Maid ATK +20% per stack, Battle Maid ATK SPD +20% per stack, up to 3 stacks.",
+    "Written by hand from the talent descriptions and how the kit plays. Updated for v5 (7.2.54), which renamed most of her kit.",
+    "Attendant Form: Maid: Royal Guard = Will to Protect (switched in with full Will to Cleanse); Maid: Cleaner = Will to Purge (on-field with full Will to Cleanse). Burst enhancements assume her Elemental Burst was used in the last 20s.",
+    "Maid: Royal Guard: party ATK + ATK Bonus Ratio x Danica's ATK (before this buff), up to Max ATK Bonus (400 at Burst Lv10 since v5). C1 increases both by 100% (x2.0, was 80%).",
+    "Maid: Cleaner: Will to Purge Stellar-Conduct DMG + Will to Purge DMG Increase (70.27% at Lv10), +120% at C1 (x2.2).",
+    "A4 (v5): ATK +20% after Will to Protect (no stacks); ATK SPD +20% per stack after Will to Purge, up to 3 stacks.",
     "P3: Base Stellar-Conduct DMG +0.7% per 100 ATK, up to 14%.",
-    "C2 Toast: other members' Stellar-Conduct DMG + 100% of Danica's ATK (Danica herself in Defense Maid). In Battle Maid, Danica consumes all her stacks: +150% ATK each, up to 7 (1050%).",
-    "C6: party Stellar-Conduct DMG +20%; Defense Maid: active character +10% per 1000 ATK (max 40%); Battle Maid: On-Field E2 CRIT Rate +2.5% / CRIT DMG +25% per 500 ATK (max 10% / 100%).",
-    "Not included: Energy restoration (Battle Maid, C1, C4), C4 shield in Battle Maid, A4 extra Excited points."
+    "C2 Raise a Chorus (v5): other members' Stellar-Conduct DMG + 80% of Danica's ATK (Danica herself in Maid: Royal Guard). In Maid: Cleaner, Danica consumes up to 2 stacks for + 500% of her ATK (read as one bonus, not 500% per stack).",
+    "C6 (v5): party Stellar-Conduct DMG Elevated by 15% while the Storm Anchor is present (was +20% DMG); Maid: Royal Guard: active character +10% per 1000 ATK (max 40%); Maid: Cleaner: Will to Purge CRIT Rate +2.5% / CRIT DMG +25% per 500 ATK (max 10% / 100%).",
+    "Not included: Energy restoration (C1, C4), Royal Aegis shields, A4 extra Will to Cleanse."
   ],
   "buffs": [
     {
@@ -30,11 +30,11 @@
       },
       "boost": {
         "constellation": 1,
-        "factor": 1.8
+        "factor": 2
       },
       "target": "team",
-      "condition": "Maid state",
-      "conditionState": "Defense Maid (Q off-field)"
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Royal Guard"
     },
     {
       "source": "passive1",
@@ -61,58 +61,36 @@
       "stat": "atk_",
       "value": 0.2,
       "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Defense Maid (Q off-field)",
-      "condition2": "A4 stacks",
-      "conditionState2": "1 stack"
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Royal Guard"
     },
     {
       "source": "passive2",
       "stat": "atkSPD_",
       "value": 0.2,
       "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Cleaner",
       "condition2": "A4 stacks",
       "conditionState2": "1 stack"
     },
     {
       "source": "passive2",
-      "stat": "atk_",
+      "stat": "atkSPD_",
       "value": 0.4,
       "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Defense Maid (Q off-field)",
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Cleaner",
       "condition2": "A4 stacks",
       "conditionState2": "2 stacks"
     },
     {
       "source": "passive2",
       "stat": "atkSPD_",
-      "value": 0.4,
-      "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
-      "condition2": "A4 stacks",
-      "conditionState2": "2 stacks"
-    },
-    {
-      "source": "passive2",
-      "stat": "atk_",
       "value": 0.6,
       "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Defense Maid (Q off-field)",
-      "condition2": "A4 stacks",
-      "conditionState2": "3 stacks"
-    },
-    {
-      "source": "passive2",
-      "stat": "atkSPD_",
-      "value": 0.6,
-      "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Cleaner",
       "condition2": "A4 stacks",
       "conditionState2": "3 stacks"
     },
@@ -130,129 +108,44 @@
     {
       "source": "constellation2",
       "stat": "stellarconduct_dmgInc",
-      "value": 1,
+      "value": 0.8,
       "scaling": {
         "stat": "atk",
         "per": 1
       },
       "target": "others",
-      "condition": "Toast (C2)"
+      "condition": "Raise a Chorus (C2)"
     },
     {
       "source": "constellation2",
       "stat": "stellarconduct_dmgInc",
-      "value": 1,
+      "value": 0.8,
       "scaling": {
         "stat": "atk",
         "per": 1
       },
       "target": "self",
-      "condition": "Toast (C2)",
-      "condition2": "Maid state",
-      "conditionState2": "Defense Maid (Q off-field)"
+      "condition": "Raise a Chorus (C2)",
+      "condition2": "Attendant Form",
+      "conditionState2": "Maid: Royal Guard"
     },
     {
       "source": "constellation2",
       "stat": "stellarconduct_dmgInc",
-      "value": 1.5,
+      "value": 5,
       "scaling": {
         "stat": "atk",
         "per": 1
       },
       "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
-      "condition2": "Toast consumed by Danica (C2)",
-      "conditionState2": "1 stack"
-    },
-    {
-      "source": "constellation2",
-      "stat": "stellarconduct_dmgInc",
-      "value": 3.0,
-      "scaling": {
-        "stat": "atk",
-        "per": 1
-      },
-      "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
-      "condition2": "Toast consumed by Danica (C2)",
-      "conditionState2": "2 stacks"
-    },
-    {
-      "source": "constellation2",
-      "stat": "stellarconduct_dmgInc",
-      "value": 4.5,
-      "scaling": {
-        "stat": "atk",
-        "per": 1
-      },
-      "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
-      "condition2": "Toast consumed by Danica (C2)",
-      "conditionState2": "3 stacks"
-    },
-    {
-      "source": "constellation2",
-      "stat": "stellarconduct_dmgInc",
-      "value": 6.0,
-      "scaling": {
-        "stat": "atk",
-        "per": 1
-      },
-      "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
-      "condition2": "Toast consumed by Danica (C2)",
-      "conditionState2": "4 stacks"
-    },
-    {
-      "source": "constellation2",
-      "stat": "stellarconduct_dmgInc",
-      "value": 7.5,
-      "scaling": {
-        "stat": "atk",
-        "per": 1
-      },
-      "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
-      "condition2": "Toast consumed by Danica (C2)",
-      "conditionState2": "5 stacks"
-    },
-    {
-      "source": "constellation2",
-      "stat": "stellarconduct_dmgInc",
-      "value": 9.0,
-      "scaling": {
-        "stat": "atk",
-        "per": 1
-      },
-      "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
-      "condition2": "Toast consumed by Danica (C2)",
-      "conditionState2": "6 stacks"
-    },
-    {
-      "source": "constellation2",
-      "stat": "stellarconduct_dmgInc",
-      "value": 10.5,
-      "scaling": {
-        "stat": "atk",
-        "per": 1
-      },
-      "target": "self",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)",
-      "condition2": "Toast consumed by Danica (C2)",
-      "conditionState2": "7 stacks"
+      "condition": "Raise a Chorus (C2)",
+      "condition2": "Attendant Form",
+      "conditionState2": "Maid: Cleaner"
     },
     {
       "source": "constellation6",
-      "stat": "stellarconduct_dmg_",
-      "value": 0.2,
+      "stat": "stellarconduct_specialDmg_",
+      "value": 0.15,
       "target": "team"
     },
     {
@@ -265,8 +158,8 @@
       },
       "max": 0.4,
       "target": "active",
-      "condition": "Maid state",
-      "conditionState": "Defense Maid (Q off-field)"
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Royal Guard"
     }
   ],
   "rowEffects": [
@@ -275,7 +168,7 @@
       "kind": "bonus",
       "stat": "stellarconduct_dmg_",
       "talent": "skill",
-      "match": "On-Field E2",
+      "match": "Will to Purge",
       "talentParam": {
         "talent": "burst",
         "index": 7
@@ -285,41 +178,63 @@
         "constellation": 1,
         "factor": 2.2
       },
-      "name": "Battle Maid: On-Field E2 DMG",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)"
+      "name": "Maid: Cleaner: Will to Purge DMG",
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Cleaner"
     },
     {
       "source": "constellation6",
       "kind": "bonus",
       "stat": "critRate_",
       "talent": "skill",
-      "match": "On-Field E2",
+      "match": "Will to Purge",
       "value": 0.025,
       "scaling": {
         "stat": "atk",
         "per": 500
       },
       "max": 0.1,
-      "name": "C6 On-Field E2 CRIT Rate",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)"
+      "name": "C6 Will to Purge CRIT Rate",
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Cleaner"
     },
     {
       "source": "constellation6",
       "kind": "bonus",
       "stat": "critDMG_",
       "talent": "skill",
-      "match": "On-Field E2",
+      "match": "Will to Purge",
       "value": 0.25,
       "scaling": {
         "stat": "atk",
         "per": 500
       },
-      "max": 1.0,
-      "name": "C6 On-Field E2 CRIT DMG",
-      "condition": "Maid state",
-      "conditionState": "Battle Maid (Q on-field)"
+      "max": 1,
+      "name": "C6 Will to Purge CRIT DMG",
+      "condition": "Attendant Form",
+      "conditionState": "Maid: Cleaner"
+    }
+  ],
+  "glossary": [
+    {
+      "link": "N11470001",
+      "name": "Will to Cleanse",
+      "description": "While the **Storm Anchor** is present, Danica accumulates Will to Cleanse in the following ways:\n· While off the field, Danica gains 50 Will to Cleanse when your active character's Electro or Cryo attacks hit an opponent. This effect can be triggered once every 0.1s;\n· While on the field, Danica gains 25 Will to Cleanse when her Normal Attacks using the **Storm Anchor** hit an opponent. Each attack in her Normal Attack sequence can grant Will to Cleanse this way only once.\n\nAdditionally, in **Maid: Royal Guard** form, Danica can only gain Will to Cleanse when Electro or Cryo attacks from other active characters hit an opponent; in **Maid: Cleaner** form, she can only gain Will to Cleanse by hitting opponents with Normal Attacks using the **Storm Anchor**.\n\nDanica can consume all her Will to Cleanse once it reaches the maximum of 100 to use a special Elemental Skill and enter the corresponding **Attendant Form**. The Skill and form depend on whether or not she is on the field."
+    },
+    {
+      "link": "N11470002",
+      "name": "Will to Protect",
+      "description": "A special Elemental Skill used when Danica is switched in from off-field with maximum **Will to Cleanse**.\nDeals AoE Electro DMG that is considered Stellar-Conduct reaction DMG, resets the duration of the **Storm Anchor**, and creates a Royal Aegis. The shield's DMG Absorption scales with Danica's ATK and has 250% effectiveness against Electro DMG. It lasts until Danica leaves **Maid: Royal Guard** form."
+    },
+    {
+      "link": "N11470003",
+      "name": "Will to Purge",
+      "description": "A special Elemental Skill Danica can use while on the field with maximum **Will to Cleanse**.\nDeals AoE Electro DMG that is considered Stellar-Conduct reaction DMG."
+    },
+    {
+      "link": "N11470004",
+      "name": "Attendant Form",
+      "description": "Danica enters the corresponding special form after using a special Elemental Skill at maximum **Will to Cleanse**.\nDanica enters **Maid: Royal Guard** form after using the special Elemental Skill **Will to Protect** when switched in.\nDanica enters **Maid: Cleaner** form after using the special Elemental Skill **Will to Purge** while on the field.\n\n**Maid: Royal Guard:** Resets the duration of the **Storm Anchor** upon entering this form.\n**Maid: Cleaner:** Each use of the special Elemental Skill **Will to Purge** while in this form causes Danica's Normal Attack sequence using the **Storm Anchor** to skip 1 attack in the sequence, up to the first 3 attacks in the sequence. After 5 uses of the special Elemental Skill **Will to Purge**, the **Storm Anchor** is destroyed, causing Danica to leave this form."
     }
   ]
 }

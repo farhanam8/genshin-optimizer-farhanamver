@@ -3,7 +3,7 @@
   "notes": [
     "White Crown's Bequest: after Elemental Skill or Burst, ATK and Stellar Glimmer reaction CRIT DMG of the wielder increase.",
     "`param` is the index of the value in the passive's parameters (0: ATK, 1: Stellar Glimmer CRIT DMG); the converter fills in R1..R5.",
-    "Not included: Energy regeneration."
+    "Not included: Energy regeneration (once every 18s since v5). Works off-field."
   ],
   "buffs": [
     {

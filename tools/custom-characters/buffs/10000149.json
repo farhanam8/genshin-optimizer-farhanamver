@@ -1,13 +1,15 @@
 {
   "name": "Anastasya",
   "notes": [
-    "Written by hand from the passive and constellation descriptions and from how the kit plays.",
-    "Accolades: CRIT DMG 12% (A1), ATK 15% for Cryo / EM 60 for others (C1), all x1.3 at C4. Sealing divides them equally (party of 4 assumed); when Anastasya is Sealed at C1+, she grants 300%.",
-    "C1 and C4 entries add to the lower constellations, so totals match, e.g. C4 with Anastasya Sealed: others 62.4% CRIT DMG.",
-    "C2 Honor: Blessed Spear Normal Attacks (skill rows), The Evernight Yields to Dawn and Doom deal 125% of their original DMG.",
-    "C6 Honor extra Doom hit: Anastasya holds the Accolades of the 3 other members (+3 x 15.6% CRIT DMG, +3 x 19.5% ATK), assuming none is Sealed.",
-    "Not included: A4 (Stellar Swirl base reaction multiplier +15%, no matching GO stat).",
-    "To the New World (Q in Blessing of Love): party Stellar-Conduct and Stellar Swirl DMG + the burst's Stellar Glimmer Reaction DMG Increase (30% at Lv10 since v2), behind its own toggle."
+    "Written by hand from the passive and constellation descriptions and from how the kit plays. Updated for v5 (7.2.54).",
+    "Accolades: CRIT DMG 12% (A1), ATK 15% for Cryo / EM 60 for others (C1), all x1.3 at C4. Sealing divides them equally among the members who are not Sealed (party of 4 assumed).",
+    "C1 (v5): when Anastasya is Sealed, the share of her Accolades each other member gets provides 300%, i.e. each gets 1/3 x 300% = 100% of her bonuses on top of their own (C1: others 24% CRIT DMG, Cryo +30% ATK, others +120 EM).",
+    "C1 and C4 entries add to the lower constellations, so totals match, e.g. C4 with Anastasya Sealed: others 31.2% CRIT DMG.",
+    "C2 Love: Stellar Glimmer CRIT DMG +50% (v5, was 60%). C2 Honor: Blessed Spear Normal Attacks (skill rows), The Evernight Yields to Dawn and Doom deal 125% of their original DMG.",
+    "C6 (v5): Love Triumph deals 200% (was 250%); Honor extra Doom 3rd hit deals 250% (was 200%), with Anastasya holding the Accolades of the 3 other members (+3 x 15.6% CRIT DMG, +3 x 19.5% ATK), assuming none is Sealed.",
+    "Not included: A4 (Stellar Swirl base reaction multiplier +10% since v5, no matching GO stat).",
+    "To the New World (Q in Blessing of Love): party Stellar-Conduct and Stellar Swirl DMG + the burst's Stellar Glimmer Reaction DMG Increase (30% at Lv10), behind its own toggle.",
+    "extraRows: Stellar-Conduct/Stellar Swirl values for To the New World Skill DMG and Doom 1-Hit Cryo DMG, with the same multipliers."
   ],
   "buffs": [
     {
@@ -67,7 +69,7 @@
     {
       "source": "constellation1",
       "stat": "critDMG_",
-      "value": 0.32,
+      "value": 0.08,
       "target": "others",
       "condition": "Accolades",
       "conditionState": "Anastasya Sealed (Q + E tap)"
@@ -129,7 +131,7 @@
     {
       "source": "constellation1",
       "stat": "atk_",
-      "value": 0.6,
+      "value": 0.3,
       "target": "others",
       "condition": "Accolades",
       "conditionState": "Anastasya Sealed (Q + E tap)",
@@ -138,7 +140,7 @@
     {
       "source": "constellation1",
       "stat": "eleMas",
-      "value": 240,
+      "value": 120,
       "target": "others",
       "condition": "Accolades",
       "conditionState": "Anastasya Sealed (Q + E tap)",
@@ -156,7 +158,7 @@
     {
       "source": "constellation2",
       "stat": "stellarconduct_critDMG_",
-      "value": 0.6,
+      "value": 0.5,
       "target": "team",
       "condition": "Blessing (after Elemental Skill)",
       "conditionState": "Love (E tap)"
@@ -164,7 +166,7 @@
     {
       "source": "constellation2",
       "stat": "stellarswirl_critDMG_",
-      "value": 0.6,
+      "value": 0.5,
       "target": "team",
       "condition": "Blessing (after Elemental Skill)",
       "conditionState": "Love (E tap)"
@@ -208,7 +210,7 @@
     {
       "source": "constellation4",
       "stat": "critDMG_",
-      "value": 0.144,
+      "value": 0.072,
       "target": "others",
       "condition": "Accolades",
       "conditionState": "Anastasya Sealed (Q + E tap)"
@@ -270,7 +272,7 @@
     {
       "source": "constellation4",
       "stat": "atk_",
-      "value": 0.18,
+      "value": 0.09,
       "target": "others",
       "condition": "Accolades",
       "conditionState": "Anastasya Sealed (Q + E tap)",
@@ -279,7 +281,7 @@
     {
       "source": "constellation4",
       "stat": "eleMas",
-      "value": 72,
+      "value": 36,
       "target": "others",
       "condition": "Accolades",
       "conditionState": "Anastasya Sealed (Q + E tap)",
@@ -375,8 +377,8 @@
       "kind": "extraHit",
       "talent": "burst",
       "match": "^Triumph",
-      "value": 2.5,
-      "name": "C6 Triumph (250%)",
+      "value": 2,
+      "name": "C6 Triumph (200%)",
       "condition": "Blessing (after Elemental Skill)",
       "conditionState": "Love (E tap)"
     },
@@ -385,8 +387,8 @@
       "kind": "extraHit",
       "talent": "burst",
       "match": "^Doom 3-Hit",
-      "value": 2.0,
-      "name": "C6 Doom 3rd hit (200%)",
+      "value": 2.5,
+      "name": "C6 Doom 3rd hit (250%)",
       "condition": "Blessing (after Elemental Skill)",
       "conditionState": "Honor (E hold)",
       "bonuses": [
@@ -399,6 +401,60 @@
           "value": 0.585
         }
       ]
+    }
+  ],
+  "extraRows": {
+    "burst": [
+      {
+        "label": "To the New World Skill Stellar-Conduct/Stellar Swirl DMG",
+        "template": "{param1:F1P}/{param1:F1P}",
+        "params": [
+          {
+            "index": 0,
+            "format": "F1P"
+          },
+          {
+            "index": 0,
+            "format": "F1P"
+          }
+        ]
+      },
+      {
+        "label": "Doom 1-Hit Cryo Stellar-Conduct/Stellar Swirl DMG",
+        "template": "{param9:F1P}×5/{param9:F1P}×5",
+        "params": [
+          {
+            "index": 8,
+            "format": "F1P"
+          },
+          {
+            "index": 8,
+            "format": "F1P"
+          }
+        ]
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "link": "N11490001",
+      "name": "Blessed",
+      "description": "When Anastasya uses her Elemental Skill **Polestar's Divine Judgment**, she unleashes her power in different ways and gains a different Blessing depending on whether the skill is tapped or held.\n·**Tap**: Gains the Blessing of **Love**;\n·**Hold**: Gains the Blessing of **Honor**.\n\nEach Blessing allows Anastasya to use a different Elemental Burst and wield the power of **Sealing** differently.\nAnastasya always holds the Blessing of **Love** when she does not hold the Blessing of **Honor**."
+    },
+    {
+      "link": "N11490002",
+      "name": "Sealing",
+      "description": "A special state applied to characters when Anastasya uses her Elemental Burst. Characters in the Sealed state cannot be actively switched in.\nThe initial Sealing duration matches the duration of the corresponding Elemental Burst. Its remaining duration can be reduced through specific means.\n\nAnastasya's **Blessing** determines which Elemental Burst she uses and how she wields the power of Sealing:\n·**Love**: Anastasya Seals herself when she switches off-field. Stellar Glimmer reaction DMG dealt by any nearby party member can reduce the remaining duration of her Sealed state. For a limited time after her Sealed state ends, actively switching Anastasya in triggers the special unsealing Elemental Skill **Palestar Edict: Triumph**;\n·**Honor**: Anastasya Seals up to 3 other party members. Anastasya can reduce the remaining duration of Sealing by using Normal Attacks. For a limited time after a character's Sealed state ends, selecting that character for the first time triggers the special unsealing Elemental Skill **Palestar Edict: Doom** instead of switching them in."
+    },
+    {
+      "link": "N11490003",
+      "name": "Palestar Edict: Triumph",
+      "description": "A special Elemental Skill triggered by switching Anastasya in after her own Sealed state ends. Deals AoE Cryo DMG to nearby opponents. This DMG is considered Stellar-Conduct reaction DMG.\n**Radiance: Stellar Glimmer**: The aforementioned DMG is instead dealt as AoE Cryo DMG that is considered DMG from the corresponding Stellar Glimmer reaction."
+    },
+    {
+      "link": "N11490004",
+      "name": "Palestar Edict: Doom",
+      "description": "For a limited time after another party member's Sealed state ends, selecting that character for the first time triggers this special Elemental Skill instead of switching them in.\n**Palestar Edict: Doom** has 3 stages, performed in sequence by selecting the corresponding characters for the first time or pressing the Elemental Skill.\n·Stage 1: Performs a series of slashes with the **Blessed Spear: Dolgomernoye**, dealing multiple instances of AoE Cryo DMG that cannot be overridden by other Elemental Infusions and are considered Elemental Skill DMG, followed by a final instance of AoE Cryo DMG that is considered Stellar-Conduct reaction DMG;\n·Stage 2: Leaps forward and performs a slash, dealing AoE Cryo DMG that is considered Stellar-Conduct reaction DMG;\n·Stage 3: Fires the **Blessed Spear** as an arrow, dealing greater AoE Cryo DMG considered Stellar-Conduct reaction DMG and ending the temporary freeze on Blessed's duration.\n\n**Radiance: Stellar Glimmer**: The Stellar-Conduct reaction DMG described above is instead dealt as AoE Cryo DMG considered DMG from the corresponding Stellar Glimmer reaction."
     }
   ]
 }

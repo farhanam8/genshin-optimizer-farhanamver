@@ -18,9 +18,13 @@
  * full image URLs: every name gets that address's folder and extension.
  * Image URLs can also be filled in later, in GO's custom character editor.
  *
+ * Texts keep the game's highlighting as GO text markup: keywords are bold,
+ * and linked terms show a tooltip (see `markupText`).
+ *
  * Buffs (stat bonuses from passives and constellations) are not in the source
  * data. When `buffs/<character or weapon id>.json` exists next to this
- * script, its `buffs` (and, for characters, `rowEffects`) are added. A weapon
+ * script, its `buffs` (and, for characters, `rowEffects`, `glossary` and
+ * `extraRows`) are added. A weapon
  * buff can give `param` (an index into the passive's values) instead of
  * `values`; its values at refinements 1..5 are then read from the source.
  * Both can also be edited in GO.
@@ -127,6 +131,67 @@ export function cleanText(text) {
     .trim()
 }
 
+/** GO's own tooltips (`[[text|@id]]`), if this script runs inside the GO repo. */
+const goTooltipIds = (() => {
+  const file = join(
+    dirname(fileURLToPath(import.meta.url)),
+    '../../libs/gi/dm-localization/assets/locales/en/tooltips_gen.json'
+  )
+  if (!existsSync(file)) return new Set()
+  return new Set(Object.keys(JSON.parse(readFileSync(file, 'utf8'))))
+})()
+
+/**
+ * Game rich text to GO's custom text markup (see `customTextToMarkup` in GO):
+ * - a link to a term (`{LINK#N…}`) becomes `[[text|Term]]` when `terms` maps
+ *   its id to a glossary entry, `[[text|@id]]` when GO has that tooltip, and
+ *   bold otherwise; links to talents and passives become bold;
+ * - gold text (game keywords) becomes bold, or a link when the same text is
+ *   linked elsewhere (`linkedTexts`, from `linkedTextsOf`);
+ * - element colors are dropped: GO colors element words by itself.
+ */
+export function markupText(text, terms = {}, linkedTexts = {}) {
+  const strip = (s) => s.replace(/<color=[^>]*>|<\/color>|<\/?i>/g, '')
+  const link = (kind, id, shown) => {
+    const term = terms[`${kind}${id}`]
+    if (term) return term === shown ? `[[${shown}]]` : `[[${shown}|${term}]]`
+    if (kind === 'N' && goTooltipIds.has(id)) return `[[${shown}|@${id}]]`
+    return undefined
+  }
+  return String(text ?? '')
+    .replace(/\\n/g, '\n')
+    .replace(
+      /\{LINK#([A-Z])(\d+)\}([\s\S]*?)\{\/LINK\}/g,
+      (_, kind, id, inner) => {
+        const shown = strip(inner)
+        if (!shown.trim()) return shown
+        return link(kind, id, shown) ?? `**${shown}**`
+      }
+    )
+    .replace(/\{LINK#[^}]*\}|\{\/LINK\}/g, '')
+    .replace(/<color=(#[0-9A-Fa-f]+)>([^<]*)<\/color>/g, (_, color, inner) => {
+      if (!/^#FFD780/i.test(color) || !inner.trim()) return inner
+      // Color around a link (`<color>{LINK}…{/LINK}</color>`): already marked up
+      if (/^(\*\*[^*]+\*\*|\[\[[^\]]+\]\])$/.test(inner)) return inner
+      const linked = linkedTexts[inner]
+      return (
+        (linked && link(linked[0], linked.slice(1), inner)) ?? `**${inner}**`
+      )
+    })
+    .replace(/<color=[^>]*>|<\/color>|<\/?i>/g, '')
+    .trim()
+}
+
+/** Texts the game links to a term (`{LINK#N…}`) anywhere in `src`, to their link id. */
+export function linkedTextsOf(src) {
+  const out = {}
+  const re =
+    /\{LINK#(N\d+)\}(?:<color=[^>]*>)?([^<{]+)(?:<\/color>)?\{\/LINK\}/g
+  for (const [, id, shown] of JSON.stringify(src).matchAll(re))
+    out[shown] ??= id
+  return out
+}
+
 const paramRe = /\{param(\d+):([A-Z0-9]+)\}/g
 
 /**
@@ -134,7 +199,7 @@ const paramRe = /\{param(\d+):([A-Z0-9]+)\}/g
  * - `rows`: the lines shown in game, e.g. "Low/High Plunge DMG" with its params
  * - `params`: for each param, its value at talent levels 1..15
  */
-function convertTalent(skill) {
+function convertTalent(skill, text) {
   const levels = Object.values(skill.promote ?? {}).sort(
     (a, b) => a.level - b.level
   )
@@ -156,7 +221,7 @@ function convertTalent(skill) {
   )
   return {
     name: skill.name,
-    description: cleanText(skill.desc),
+    description: text(skill.desc),
     icon: levels[0].icon,
     rows,
     params,
@@ -169,7 +234,13 @@ function trimParams(list) {
   return arr
 }
 
-export function convertNanokaCharacter(src, sourceId) {
+/**
+ * `preset` (from `buffs/<id>.json`) adds hand-written parts: `buffs`,
+ * `rowEffects`, `glossary` (terms texts link to; an entry's `link` is the
+ * game's link id, e.g. "N11490001") and `extraRows` (talent rows to add, e.g.
+ * `{ "burst": [row, ...] }`).
+ */
+export function convertNanokaCharacter(src, sourceId, preset = {}) {
   if (!src || typeof src !== 'object' || !src.stats_modifier)
     fail('Not a gi.nanoka.cc character JSON (missing stats_modifier)')
   const name = src.name || fail('Missing name')
@@ -179,6 +250,18 @@ export function convertNanokaCharacter(src, sourceId) {
   if (!weaponType) fail(`${name}: unknown weapon type "${src.weapon}"`)
   const rarity = rarityMap[src.rarity]
   if (!rarity) fail(`${name}: unknown rarity "${src.rarity}"`)
+
+  const glossary = (preset.glossary ?? []).map(({ link, ...entry }) => entry)
+  const terms = Object.fromEntries(
+    (preset.glossary ?? []).flatMap(({ link, name }) =>
+      [link]
+        .flat()
+        .filter(Boolean)
+        .map((id) => [id, name])
+    )
+  )
+  const linkedTexts = linkedTextsOf(src)
+  const text = (t) => markupText(t, terms, linkedTexts)
 
   const sm = src.stats_modifier
   const bases = { hp: src.base_hp, atk: src.base_atk, def: src.base_def }
@@ -203,12 +286,16 @@ export function convertNanokaCharacter(src, sourceId) {
   // The burst is the last talent; extra talents (e.g. alternate sprint) sit in between.
   const talentSkills = [skills[0], skills[1], skills[skills.length - 1]]
   const talents = Object.fromEntries(
-    talentOrder.map((key, i) => [key, convertTalent(talentSkills[i])])
+    talentOrder.map((key, i) => {
+      const talent = convertTalent(talentSkills[i], text)
+      talent.rows.push(...(preset.extraRows?.[key] ?? []))
+      return [key, talent]
+    })
   )
 
   const passiveOf = (p) => ({
     name: p.name,
-    description: cleanText(p.desc),
+    description: text(p.desc),
     icon: p.icon,
     unlockAscension: p.unlock ?? 0,
     params: trimParams(p.param_list),
@@ -217,7 +304,7 @@ export function convertNanokaCharacter(src, sourceId) {
   const byUnlock = (n) => passives.filter((p) => p.unlockAscension === n)
   const constellations = (src.constellations ?? []).map((c) => ({
     name: c.name,
-    description: cleanText(c.desc),
+    description: text(c.desc),
     icon: c.icon,
     params: trimParams(c.param_list),
   }))
@@ -243,6 +330,9 @@ export function convertNanokaCharacter(src, sourceId) {
     passive3: byUnlock(0)[0],
     otherPassives: byUnlock(0).slice(1),
     constellations,
+    ...(preset.buffs?.length ? { buffs: preset.buffs } : {}),
+    ...(preset.rowEffects?.length ? { rowEffects: preset.rowEffects } : {}),
+    ...(glossary.length ? { glossary } : {}),
     imageNames: imageNamesOf(src, talentSkills),
   }
 }
@@ -297,10 +387,14 @@ function buffPreset(sourceId) {
     `${sourceId}.json`
   )
   if (!existsSync(file)) return undefined
-  const { buffs, rowEffects } = JSON.parse(readFileSync(file, 'utf8'))
+  const { buffs, rowEffects, glossary, extraRows } = JSON.parse(
+    readFileSync(file, 'utf8')
+  )
   return {
     buffs: Array.isArray(buffs) ? buffs : [],
     rowEffects: Array.isArray(rowEffects) ? rowEffects : [],
+    glossary: Array.isArray(glossary) ? glossary : [],
+    extraRows: extraRows && typeof extraRows === 'object' ? extraRows : {},
   }
 }
 
@@ -441,14 +535,13 @@ function main(argv) {
       )
       continue
     }
-    const char = convertNanokaCharacter(data, id ? Number(id) : null)
+    const preset = buffPreset(id ? Number(id) : null)
+    const char = convertNanokaCharacter(data, id ? Number(id) : null, preset)
     if (imageUrl) char.images = imagesFromExample(char.imageNames, imageUrl)
-    const preset = buffPreset(char.sourceId)
     if (preset) {
-      char.buffs = preset.buffs
-      char.rowEffects = preset.rowEffects
+      const extra = Object.values(preset.extraRows).flat().length
       console.error(
-        `  + ${preset.buffs.length} buffs, ${preset.rowEffects.length} talent effects from buffs/${char.sourceId}.json`
+        `  + ${preset.buffs.length} buffs, ${preset.rowEffects.length} talent effects, ${preset.glossary.length} glossary terms, ${extra} extra rows from buffs/${char.sourceId}.json`
       )
     }
     characters.push(char)
