@@ -97,6 +97,7 @@ export function EquippedGrid() {
         <ArtifactEditor
           artifactIdToEdit={artifactIdToEdit}
           cancelEdit={() => setArtifactIdToEdit(undefined)}
+          onDuplicateAdded={(id, slotKey) => setArtifact(slotKey, id)}
         />
       </Suspense>
       <Grid item columns={columns} container spacing={1}>

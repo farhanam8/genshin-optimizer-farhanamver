@@ -120,6 +120,8 @@ export type ArtifactEditorProps = {
   allowEmpty?: boolean
   disableSet?: boolean
   fixedSlotKey?: ArtifactSlotKey
+  /** Called with the new id after a duplicate is added, e.g. to equip it */
+  onDuplicateAdded?: (id: string, slotKey: ArtifactSlotKey) => void
 }
 export function ArtifactEditor({
   artifactIdToEdit = '',
@@ -128,6 +130,7 @@ export function ArtifactEditor({
   allowEmpty = false,
   disableSet = false,
   fixedSlotKey,
+  onDuplicateAdded,
 }: ArtifactEditorProps) {
   const queueRef = useRef(
     new ScanningQueue(textsFromImage, shouldShowDevComponents)
@@ -848,7 +851,8 @@ export function ArtifactEditor({
               <Button
                 startIcon={<Add />}
                 onClick={() => {
-                  database.arts.new(artifact!)
+                  const id = database.arts.new(artifact!)
+                  if (duplicateOf) onDuplicateAdded?.(id, artifact!.slotKey)
                   if (!allowEmpty) {
                     setShow(false)
                     cancelEdit()
