@@ -22,18 +22,15 @@ const set2_atk_ = greaterEq(input.artSet.EpochalAdvent, 2, percent(0.18))
 // Undying Radiance: per Starspark (up to 2), Cryo DMG CRIT Rate +20%, and
 // another +20% when that DMG is Stellar Glimmer reaction DMG. Only Cryo
 // characters deal Cryo Stellar Glimmer DMG, so that part needs a Cryo wielder.
-// Only while the wielder is the active (on-field) character.
+// On-field vs off-field only changes how Starsparks are gained/lost in game,
+// so it is left to the stack count.
 const [condStarsparkPath, condStarspark] = cond(key, 'starspark')
 const stacksArr = range(1, 2)
 const perStack = () =>
-  equal(
-    input.activeCharKey,
-    input.charKey,
-    lookup(
-      condStarspark,
-      objKeyMap(stacksArr, (stack) => percent(0.2 * stack)),
-      naught
-    )
+  lookup(
+    condStarspark,
+    objKeyMap(stacksArr, (stack) => percent(0.2 * stack)),
+    naught
   )
 const set4_cryo_critRate_ = greaterEq(input.artSet[key], 4, perStack())
 const set4_stellarconduct_critRate_ = greaterEq(
@@ -66,7 +63,7 @@ const sheet: SetEffectSheet = {
         header: setHeader(4),
         path: condStarsparkPath,
         value: condStarspark,
-        name: 'Starspark (Undying Radiance, on-field)',
+        name: 'Starspark (Undying Radiance)',
         states: objKeyMap(stacksArr, (stack) => ({
           name: st('stack', { count: stack }),
           fields: [
