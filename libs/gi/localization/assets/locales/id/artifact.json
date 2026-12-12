@@ -29,6 +29,8 @@
     "btnAdd": "Tambah Artefak",
     "btnClear": "Bersihkan",
     "btnRandom": "Acak",
+    "btnDuplicate": "Duplikat",
+    "duplicatedFrom": "Diduplikat dari",
     "btnUpdate": "Perbarui Artefak",
     "clearPrompt": "Ada artefak di editor. Apa kamu yakin mau membersihkan editor?",
     "unknownSetName": "Nama Set Tidak diketahui"

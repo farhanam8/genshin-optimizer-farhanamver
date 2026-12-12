@@ -37,6 +37,7 @@ import {
 import {
   Add,
   ChevronRight,
+  ContentCopy,
   PhotoCamera,
   Replay,
   Shuffle,
@@ -140,6 +141,10 @@ export function ArtifactEditor({
   const [show, setShow] = useState(false)
 
   const [artifact, artifactDispatch] = useReducer(artifactReducer, undefined)
+  // Id of the artifact the editor holds a copy of (Duplicate). The copy is
+  // edited as a new artifact: saving adds it and leaves the source untouched.
+  const [duplicateOf, setDuplicateOf] = useState('')
+  const editId = duplicateOf ? '' : artifactIdToEdit
 
   const [modalShow, setModalShow] = useState(false)
 
@@ -154,10 +159,10 @@ export function ArtifactEditor({
 
   const queueTotal = processedNum + outstandingNum + scanningNum
   const disableEditSlot =
-    (!['new', ''].includes(artifactIdToEdit) && !!artifact?.location) || // Disable slot for equipped artifact
+    (!['new', ''].includes(editId) && !!artifact?.location) || // Disable slot for equipped artifact
     !!fixedSlotKey || // Disable slot if its fixed
     // Disable editing slot of existing artifacts // TODO: disable slot only for artifacts that are in a build?
-    (!!artifactIdToEdit && artifactIdToEdit !== 'new')
+    (!!editId && editId !== 'new')
 
   const uploadFiles = useCallback(
     (files?: FileList | null) => {
@@ -185,10 +190,13 @@ export function ArtifactEditor({
     oldType,
   }: {
     old: ICachedArtifact | undefined
-    oldType: 'edit' | 'duplicate' | 'upgrade' | ''
+    oldType: 'edit' | 'copy' | 'duplicate' | 'upgrade' | ''
   } = useMemo(() => {
+    const source =
+      artValuesDirty && duplicateOf && database.arts.get(duplicateOf)
+    if (source) return { old: source, oldType: 'copy' }
     const databaseArtifact =
-      artValuesDirty && artifactIdToEdit && database.arts.get(artifactIdToEdit)
+      artValuesDirty && editId && database.arts.get(editId)
     if (databaseArtifact) return { old: databaseArtifact, oldType: 'edit' }
     if (artifact === undefined) return { old: undefined, oldType: '' }
     const { duplicated, upgraded } =
@@ -197,18 +205,19 @@ export function ArtifactEditor({
       old: duplicated[0] ?? upgraded[0],
       oldType: duplicated.length !== 0 ? 'duplicate' : 'upgrade',
     }
-  }, [artifact, artifactIdToEdit, database, artValuesDirty])
+  }, [artifact, editId, duplicateOf, database, artValuesDirty])
 
   const { artifact: cArtifact, errors } = useMemo(() => {
     if (!artifact) return { artifact: undefined, errors: [] as ReactNode[] }
-    const validated = cachedArtifact(artifact, artifactIdToEdit)
+    const validated = cachedArtifact(artifact, editId)
     return validated
-  }, [artifact, artifactIdToEdit])
+  }, [artifact, editId])
 
   const artStat = artifact && getArtSetStat(artifact.setKey)
   const reset = useCallback(() => {
     cancelEdit?.()
     setIsUnactivatedSubstat(false)
+    setDuplicateOf('')
     artifactDispatch({ type: 'reset' })
     setScannedData(undefined)
   }, [cancelEdit, artifactDispatch])
@@ -293,7 +302,7 @@ export function ArtifactEditor({
   const onClose = useCallback(
     (e: React.MouseEvent<HTMLElement>) => {
       if (
-        !artifactIdToEdit &&
+        !editId &&
         (queueTotal || artifact) &&
         !window.confirm(t('editor.clearPrompt') as string)
       ) {
@@ -304,7 +313,7 @@ export function ArtifactEditor({
       queue.clearQueue()
       reset()
     },
-    [t, artifactIdToEdit, queue, artifact, queueTotal, setShow, reset]
+    [t, editId, queue, artifact, queueTotal, setShow, reset]
   )
 
   const theme = useTheme()
@@ -338,7 +347,11 @@ export function ArtifactEditor({
     [disableEditSlot, slotKey]
   )
 
+  // A copy belongs to the artifact it was made from
+  useEffect(() => setDuplicateOf(''), [artifactIdToEdit])
   useEffect(() => {
+    // Keep the copy being edited when the database changes
+    if (duplicateOf) return
     if (artifactIdToEdit === 'new') {
       setShow(true)
       artifactDispatch({ type: 'reset' })
@@ -352,7 +365,7 @@ export function ArtifactEditor({
         artifact: deepClone(databaseArtifact),
       })
     }
-  }, [artifactIdToEdit, database, artValuesDirty])
+  }, [artifactIdToEdit, duplicateOf, database, artValuesDirty])
 
   // When there is scanned artifacts and no artifact in editor, put latest scanned artifact in editor
   useEffect(() => {
@@ -409,12 +422,23 @@ export function ArtifactEditor({
       setIsUnactivatedSubstat(false)
     }
 
-    if (artifactIdToEdit && artifact?.unactivatedSubstats?.[0]?.key) {
+    if (editId && artifact?.unactivatedSubstats?.[0]?.key) {
       setIsUnactivatedSubstat(true)
     }
-  }, [artifact?.unactivatedSubstats, artifactIdToEdit, level])
+  }, [artifact?.unactivatedSubstats, editId, level])
 
-  const removeId = (artifactIdToEdit !== 'new' && artifactIdToEdit) || old?.id
+  // A copy can't delete its source
+  const removeId = duplicateOf ? '' : (editId !== 'new' && editId) || old?.id
+  const duplicate = () => {
+    if (!artifact || !old) return
+    const { id: _, ...copy } = artifact as IArtifact & { id?: string }
+    setDuplicateOf(old.id)
+    // The copy goes to the inventory, so it doesn't unequip the source
+    artifactDispatch({
+      type: 'overwrite',
+      artifact: { ...deepClone(copy), location: '', lock: false },
+    })
+  }
   return (
     <ModalWrapper open={show} onClose={onClose} data-testid="artifact-editor">
       <CardThemed>
@@ -754,11 +778,13 @@ export function ArtifactEditor({
                     variant="h6"
                     color="text.secondary"
                   >
-                    {oldType !== 'edit'
-                      ? oldType === 'duplicate'
-                        ? t('editor.dupArt')
-                        : t('editor.upArt')
-                      : t('editor.beforeEdit')}
+                    {oldType === 'copy'
+                      ? t('editor.duplicatedFrom')
+                      : oldType !== 'edit'
+                        ? oldType === 'duplicate'
+                          ? t('editor.dupArt')
+                          : t('editor.upArt')
+                        : t('editor.beforeEdit')}
                   </Typography>
                   <ArtifactCardObj artifact={old} />
                 </CardThemed>
@@ -835,6 +861,16 @@ export function ArtifactEditor({
                 {t('editor.btnAdd')}
               </Button>
             )}
+            {oldType === 'edit' && (
+              <Button
+                startIcon={<ContentCopy />}
+                onClick={duplicate}
+                disabled={!artifact || !isValid}
+                color="secondary"
+              >
+                {t('editor.btnDuplicate')}
+              </Button>
+            )}
             {allowEmpty && (
               <Button
                 startIcon={<Replay />}
@@ -861,7 +897,7 @@ export function ArtifactEditor({
                 {t('editor.btnRandom')}
               </Button>
             )}
-            {old && oldType !== 'edit' && (
+            {old && oldType !== 'edit' && oldType !== 'copy' && (
               <Button
                 startIcon={<Update />}
                 onClick={() => {

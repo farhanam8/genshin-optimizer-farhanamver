@@ -33,6 +33,8 @@
     "btnAdd": "Add Artifact",
     "btnClear": "Clear",
     "btnRandom": "Randomize",
+    "btnDuplicate": "Duplicate",
+    "duplicatedFrom": "Duplicated from",
     "btnUpdate": "Update Artifact",
     "clearPrompt": "There is an artifact being edited. Are you sure you want to clear the editor?",
     "delete": "Delete",
